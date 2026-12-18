@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yatra Nepal | Plan Your Adventure</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- 1. Navigation Bar -->
+  <nav class="nav">
+    <div class="brand">Yatra <span>Nepal</span></div>
+    <button class="menu" id="menuBtn" aria-label="Open navigation">☰</button>
+    <div class="navlinks" id="navlinks">
+      <a href="#home">Home</a>
+      <a href="#explore">Explore</a>
+      <a href="#planner">Plan a trip</a>
+      <a href="#essentials">Essentials</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <button class="nav-cta" onclick="openLogin()">Sign in</button>
+  </nav>
+
+  <!-- 2. Hero Header -->
+  <header class="hero" id="home">
+    <div class="hero-inner">
+      <div class="eyebrow">A little closer to the Himalayas</div>
+      <h1>Find your kind of<br />adventure in Nepal.</h1>
+      <p>
+        Discover places worth the journey, build a trip around your budget,
+        and get ready to explore. Your next Nepal story starts here.
+      </p>
+      <div class="hero-actions">
+        <a class="btn" href="#planner">Plan your trip</a>
+        <a class="btn secondary" href="#explore">Explore Nepal</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3. Featured Destination Highlights -->
+  <section class="section" id="intro">
+    <div class="section-head">
+      <div>
+        <div class="kicker">The destination</div>
+        <h2>Small country. Endless journeys.</h2>
+        <p>
+          From Himalayan trails to ancient cities, Nepal brings together
+          landscapes, culture and experiences unlike anywhere else.
+        </p>
+      </div>
+    </div>
+
+    <div class="cards">
+      <article class="card">
+        <img
+          src="https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=900&q=80"
+          alt="Kathmandu temples"
+        />
+        <div class="card-body">
+          <span class="tag">Culture</span>
+          <h3>Kathmandu Valley</h3>
+          <p>Explore historic squares, temples, local food and living heritage.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img
+          src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=900&q=80"
+          alt="Himalayan mountains"
+        />
+        <div class="card-body">
+          <span class="tag">Adventure</span>
+          <h3>The Himalayas</h3>
+          <p>Find mountain views and trails for a range of experience levels.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img
+          src="https://images.unsplash.com/photo-1605649487212-47bdab064df7?auto=format&fit=crop&w=900&q=80"
+          alt="Pokhara lake and mountains"
+        />
+        <div class="card-body">
+          <span class="tag">Relax</span>
+          <h3>Pokhara</h3>
+          <p>Enjoy lakeside views, outdoor activities and a slower pace.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 4. Interactive Province Explorer -->
+  <section class="section" id="explore">
+    <div class="section-head">
+      <div>
+        <div class="kicker">Explore by place</div>
+        <h2>Choose a province. Find a trail.</h2>
+        <p>
+          Select a province to see example districts and destinations. This is a
+          lightweight interactive map concept designed for a fast prototype.
+        </p>
+      </div>
+    </div>
+
+    <div class="split">
+      <div class="map-wrap">
+        <div class="map-title">Explore Nepal's seven provinces</div>
+        <div class="province-grid" id="provinceGrid">
+          <button class="province" data-province="Koshi">Koshi</button>
+          <button class="province" data-province="Madhesh">Madhesh</button>
+          <button class="province" data-province="Bagmati">Bagmati</button>
+          <button class="province" data-province="Gandaki">Gandaki</button>
+          <button class="province" data-province="Lumbini">Lumbini</button>
+          <button class="province" data-province="Karnali">Karnali</button>
+          <button class="province" data-province="Sudurpashchim">Sudurpashchim</button>
+        </div>
+        <p class="muted map-note">
+          Map interaction prototype · choose a province to explore sample locations.
+        </p>
+      </div>
+
+      <div class="panel">
+        <div class="kicker">Selected region</div>
+        <h3 id="provinceTitle" class="panel-title">Gandaki Province</h3>
+        <div class="muted panel-label">Example districts</div>
+        <div class="districts" id="districts"></div>
+        <div class="muted panel-label panel-label-spaced">Places to discover</div>
+        <div id="destinations"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Smart Trek & Budget Planner -->
+  <section class="section" id="planner">
+    <div class="split">
+      <div>
+        <div class="kicker">Your trip, your pace</div>
+        <h2>Make the budget work for the adventure.</h2>
+        <p class="muted">
+          Tell us how much you can spend, how many days you have and your
+          trekking experience. Yatra will suggest a sample itinerary and a cost
+          breakdown.
+        </p>
+        <div class="panel note-panel">
+          <strong class="text-navy">A useful planning note</strong>
+          <p class="muted mb-0">
+            The estimates are illustrative only. Actual costs vary by season,
+            transport, accommodation, permits and route conditions. Always check
+            current local guidance before travelling.
+          </p>
+        </div>
+      </div>
+
+      <div class="planner">
+        <div class="eyebrow">Smart trek &amp; budget planner</div>
+        <h2 class="planner-title">Build your journey</h2>
+
+        <label for="budget">Your total budget (NPR)</label>
+        <input id="budget" type="number" min="3000" step="500" value="25000" />
+
+        <label for="days">Days available</label>
+        <select id="days">
+          <option value="2">2 days</option>
+          <option value="3">3 days</option>
+          <option value="4">4 days</option>
+          <option value="5" selected>5 days</option>
+          <option value="7">7 days</option>
+          <option value="10">10 days</option>
+        </select>
+
+        <label for="fitness">Fitness / trekking experience</label>
+        <select id="fitness">
+          <option value="beginner">Beginner</option>
+          <option value="moderate" selected>Moderate</option>
+          <option value="experienced">Experienced</option>
+        </select>
+
+        <label for="style">Trip style</label>
+        <select id="style">
+          <option value="mixed">A mix of nature and sightseeing</option>
+          <option value="trek">Trekking focused</option>
+          <option value="culture">Culture and sightseeing</option>
+        </select>
+
+        <button class="btn" onclick="generateTrip()">Generate my trip →</button>
+        <div class="result" id="tripResult" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Trekking Essentials Gear Shelf -->
+  <section class="section" id="essentials">
+    <div class="section-head">
+      <div>
+        <div class="kicker">Get adventure-ready</div>
+        <h2>Trekking essentials</h2>
+        <p>A sample gear shelf for your next trip. Add items to the demo cart.</p>
+      </div>
+      <div class="shop-tools">
+        <span class="cart-pill">Cart: <span id="cartCount">0</span></span>
+        <select id="categoryFilter" onchange="renderProducts()">
+          <option value="all">All gear</option>
+          <option value="Clothing">Clothing</option>
+          <option value="Bags">Bags</option>
+          <option value="Accessories">Accessories</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="cards" id="productGrid"></div>
+  </section>
+
+  <!-- 7. Contact Section -->
+  <section class="section" id="contact">
+    <div class="section-head">
+      <div>
+        <div class="kicker">We're here to help</div>
+        <h2>Get in touch.</h2>
+        <p>Questions, suggestions or feedback? Send a message using the demo form.</p>
+      </div>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="eyebrow">Yatra Nepal</div>
+        <h3>Let's make your next journey a good one.</h3>
+        <p>
+          Use the form for general enquiries, website feedback or suggestions
+          about destinations.
+        </p>
+        <p>✉ hello@yatranepal.example</p>
+        <p>⌖ Kathmandu, Nepal</p>
+        <p>◷ Sunday–Friday · 9:00 AM–5:00 PM</p>
+        <small class="demo-note">
+          Demo contact details. Replace with verified details before publishing.
+        </small>
+      </div>
+
+      <form class="form" id="contactForm">
+        <label for="name">Your name</label>
+        <input id="name" required placeholder="Enter your name" />
+
+        <label for="email">Email address</label>
+        <input id="email" type="email" required placeholder="you@example.com" />
+
+        <label for="subject">Subject</label>
+        <select id="subject">
+          <option>Trip planning</option>
+          <option>Destination information</option>
+          <option>Website feedback</option>
+          <option>Other</option>
+        </select>
+
+        <label for="message">Message</label>
+        <textarea id="message" required placeholder="How can we help?"></textarea>
+
+        <button class="btn form-submit" type="submit">Send message</button>
+        <div class="notice" id="formNotice" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- 8. Footer -->
+  <footer class="footer">
+    <div>
+      <strong class="brand">Yatra <span>Nepal</span></strong>
+      <div class="footer-sub">Explore thoughtfully. Travel responsibly.</div>
+    </div>
+    <div class="footer-meta">A student-built tourism planning prototype · Nepal</div>
+  </footer>
+
+  <!-- 9. Sign-in Modal -->
+  <div class="modal-backdrop" id="loginModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+      <button class="close" onclick="closeLogin()" aria-label="Close">×</button>
+      <div class="eyebrow">Namaste, traveller</div>
+      <h2 id="loginTitle">Your Nepal story starts here.</h2>
+      <p>
+        Sign in to keep your trip ideas together, or continue as a guest to
+        explore the site.
+      </p>
+      <form id="loginForm">
+        <div class="form-field">
+          <label for="loginEmail">Email address</label>
+          <input id="loginEmail" type="email" placeholder="you@example.com" required />
+        </div>
+        <div class="form-field">
+          <label for="loginPassword">Password</label>
+          <input
+            id="loginPassword"
+            type="password"
+            placeholder="At least 6 characters"
+            minlength="6"
+            required
+          />
+        </div>
+        <button class="btn" type="submit">Sign in</button>
+      </form>
+      <button class="guest" onclick="closeLogin()">Continue as guest</button>
+      <div class="muted modal-disclaimer">
+        Demo interface only. No account is created and no details are stored.
+      </div>
+    </div>
+  </div>
+
+  <!-- 10. Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>sSS
